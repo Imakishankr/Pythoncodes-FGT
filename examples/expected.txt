@@ -1,0 +1,21 @@
+config firewall address
+    edit "H_192.0.2.7"
+        set type ipmask
+        set subnet 192.0.2.7 255.255.255.255
+    next
+    edit "Net_198.51.100.0_24"
+        set type ipmask
+        set subnet 198.51.100.0 255.255.255.0
+    next
+    edit "api.example.org"
+        set type fqdn
+        set fqdn "api.example.org"
+    next
+end
+config firewall addrgrp
+    edit "demo"
+        append member "H_192.0.2.7"
+        append member "Net_198.51.100.0_24"
+        append member "api.example.org"
+    next
+end
